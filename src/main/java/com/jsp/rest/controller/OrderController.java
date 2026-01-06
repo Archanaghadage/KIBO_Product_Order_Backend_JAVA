@@ -87,7 +87,7 @@ public class OrderController {
 		}
 	}
 
-	@DeleteMapping("/{orderId}/cancel")
+	@PutMapping("/{orderId}/cancel")
 	public ResponseEntity<?> cancleOrder(@PathVariable String orderId) {
 		try {
 			Order order = orderService.cancleOrder(orderId);
