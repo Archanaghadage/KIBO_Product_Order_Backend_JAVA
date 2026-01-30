@@ -14,23 +14,12 @@ import com.kibocommerce.sdk.common.ApiException;
 @RequestMapping("/cart")
 public class CartController {
 
-    private final OrderController orderController;
-
 	@Autowired
 	private CartService cartService;
 
-    CartController(OrderController orderController) {
-        this.orderController = orderController;
-    }
-	
 	@GetMapping
-	public ResponseEntity<?> getOrCreateCart(){
-		try {
-			Cart cart=cartService.getOrCreateCart();
+	public ResponseEntity<?> getOrCreateCart() throws ApiException {
+			Cart cart = cartService.getOrCreateCart();
 			return ResponseEntity.ok(cart);
-		} catch (ApiException e) {
-			System.out.println("Message"+e.getMessage());
-			return ResponseEntity.status(e.getCode()).body(e.getMessage());
-		}
 	}
 }

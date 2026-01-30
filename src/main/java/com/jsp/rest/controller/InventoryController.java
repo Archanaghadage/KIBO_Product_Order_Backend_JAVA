@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.jsp.rest.service.InventoryService;
 import com.kibocommerce.sdk.common.ApiException;
+import com.kibocommerce.sdk.inventory.models.AdjustRequest;
 import com.kibocommerce.sdk.inventory.models.AllocateInventoryRequest;
 import com.kibocommerce.sdk.inventory.models.BaseResponse;
+import com.kibocommerce.sdk.inventory.models.JobIDResponse;
 import com.kibocommerce.sdk.inventory.models.JobQueueResponse;
 
 @RestController
@@ -25,52 +27,42 @@ public class InventoryController {
 
 	@PostMapping("/{tenantId}")
 	public ResponseEntity<?> createInventory(@PathVariable int tenantId,
-			@RequestBody AllocateInventoryRequest allocateInv) {
-		try {
-			System.out.println(allocateInv);
-			JobQueueResponse response = inventoryService.createInventory(tenantId, allocateInv);
-			return ResponseEntity.ok(response);
-		} catch (ApiException e) {
-			return ResponseEntity.status(e.getCode()).body(e.getMessage());
-		}
+			@RequestBody AllocateInventoryRequest allocateInv) throws ApiException {
 
+		System.out.println(allocateInv);
+		JobQueueResponse response = inventoryService.createInventory(tenantId, allocateInv);
+		return ResponseEntity.ok(response);
 	}
 
 	@GetMapping("/{tenantId}/job/{jobId}")
-	public ResponseEntity<?> getJob(@PathVariable long jobId, @PathVariable int tenantId) {
-		try {
-			 int castedTenant = (int) tenantId;
-			 JobQueueResponse response =  inventoryService.getJob(jobId, castedTenant);
-			 return ResponseEntity.ok(response);
-		}catch(ApiException e) {
-			return ResponseEntity.status(e.getCode()).body(e.getMessage());
-		}
+	public ResponseEntity<?> getJob(@PathVariable long jobId, @PathVariable int tenantId) throws ApiException {
+		int castedTenant = (int) tenantId;
+		JobQueueResponse response = inventoryService.getJob(jobId, castedTenant);
+		return ResponseEntity.ok(response);
+
 	}
-	
+
 	@DeleteMapping("/deallocate/{tenantId}")
-	public ResponseEntity<?> deallocateInventory(@PathVariable int tenantId, @RequestBody AllocateInventoryRequest allocateInv){
-		try {
-			BaseResponse response=inventoryService.deallocateInventory(tenantId, allocateInv);
-			return ResponseEntity.ok(response);
-		} catch (ApiException e) {
-			return ResponseEntity.status(e.getCode()).body(e.getMessage());
-		}
+	public ResponseEntity<?> deallocateInventory(@PathVariable int tenantId,
+			@RequestBody AllocateInventoryRequest allocateInv) throws ApiException {
+
+		BaseResponse response = inventoryService.deallocateInventory(tenantId, allocateInv);
+		return ResponseEntity.ok(response);
 	}
-	
+
 	@PostMapping("/fulfill/{tenantId}")
-	public ResponseEntity<?> fulfillInventory(
-	        @PathVariable int tenantId,
-	        @RequestBody AllocateInventoryRequest request) {
-
-	    try {
-	        BaseResponse response =
-	                inventoryService.fulfillInventory(tenantId, request);
-	        return ResponseEntity.ok(response);
-	    } catch (ApiException e) {
-	        return ResponseEntity.status(e.getCode()).body(e.getMessage());
-	    }
+	public ResponseEntity<?> fulfillInventory(@PathVariable int tenantId, @RequestBody AllocateInventoryRequest request)
+			throws ApiException {
+		BaseResponse response = inventoryService.fulfillInventory(tenantId, request);
+		return ResponseEntity.ok(response);
 	}
 
-	
+	@PostMapping("/create/{tenant}")
+	public ResponseEntity<?> createInventory(@PathVariable Integer tenant, @RequestBody AdjustRequest adjustRequest)
+			throws ApiException {
+		JobIDResponse response = inventoryService.adjust(tenant, adjustRequest);
+		return ResponseEntity.ok(response);
+
+	}
 
 }

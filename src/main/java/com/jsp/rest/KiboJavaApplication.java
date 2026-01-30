@@ -8,7 +8,7 @@ public class KiboJavaApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(KiboJavaApplication.class, args);
-		System.err.println("Hello");
+		System.err.println("Hello KIBO");
 	}
 
 	

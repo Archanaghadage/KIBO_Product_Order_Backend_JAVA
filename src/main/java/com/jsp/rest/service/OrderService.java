@@ -20,9 +20,9 @@ public class OrderService {
 		return api.getOrders(null, null, null, null, null, null, null, null, null);
 	}
 
-	public Order createOrder(String cartId, String quoteId, Order order) throws ApiException {
+	public Order createOrder(Order order) throws ApiException {
 		OrderApi api = OrderApi.builder().withConfig(config.getConfiguration()).build();
-		return api.createOrder(cartId, quoteId, order);
+		return api.createOrder(null, null, order);
 	}
 
 	public Order performOrderAction(String orderId, OrderAction orderAction) throws ApiException {
