@@ -12,6 +12,9 @@ import com.kibocommerce.sdk.commerce.models.AutoRefundRequest;
 import com.kibocommerce.sdk.commerce.models.ModelReturn;
 import com.kibocommerce.sdk.commerce.models.Order;
 import com.kibocommerce.sdk.commerce.models.OrderReturnableItemCollection;
+import com.kibocommerce.sdk.commerce.models.Payment;
+import com.kibocommerce.sdk.commerce.models.PaymentAction;
+import com.kibocommerce.sdk.commerce.models.RestockableReturnItem;
 import com.kibocommerce.sdk.commerce.models.ReturnAction;
 import com.kibocommerce.sdk.commerce.models.ReturnCollection;
 import com.kibocommerce.sdk.commerce.models.ReturnItem;
@@ -41,6 +44,7 @@ public class OrderReturnService {
 		return api.createReturnItem(returnId, returnItem);
 	}
 		 
+	//not using
 	public ReturnItem getAvailableReturn(String returnId, String returnItemId ) throws ApiException {
 		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
 		return api.getReturnItem(returnId, returnItemId);
@@ -57,10 +61,16 @@ public class OrderReturnService {
 	}
 
 	
-	public ReturnCollection perfromActionReturn(String returnId, ReturnAction action) throws ApiException {
+	public ReturnCollection perfromActionReturn(ReturnAction action) throws ApiException {
 		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
 		return api.performReturnActions(action);
 	}
+	
+	public ModelReturn restockItem(String returnId, List<RestockableReturnItem> restockableReturnItem) throws ApiException {
+		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
+		return api.restockReturnItems(returnId, restockableReturnItem);
+	}
+	
 	
 	public Order createReturnShippingOrder(String returnId, List<ReturnItemSpecifier> returnItemSpecifier) throws ApiException {
 	    System.out.println("ReturnId: " + returnId);
@@ -68,4 +78,24 @@ public class OrderReturnService {
 	    return api.createReturnShippingOrder(returnId, returnItemSpecifier);
 	}
 	
+	//Payment for checking refund
+	//createPaymentAction
+	public ModelReturn createPaymentAction(String returnId, PaymentAction paymentAction) throws ApiException {
+		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
+		return api.createPaymentActionForReturn(returnId, paymentAction);
+	}
+	
+	//perfromPaymentAction
+	public ModelReturn performPaymentAction(String returnId, String paymentId, PaymentAction paymentAction) throws ApiException {
+		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
+		return api.performPaymentActionForReturn(returnId, paymentId, paymentAction);
+	}
+	
+	
+	//update The Return 
+	public ModelReturn updateReturn(String returnId, ModelReturn modelReturn) throws ApiException {
+		ReturnApi api = ReturnApi.builder().withConfig(kiboConfig.getConfiguration()).build();
+		return api.updateReturn(returnId, modelReturn);
+	}
+	 
 }

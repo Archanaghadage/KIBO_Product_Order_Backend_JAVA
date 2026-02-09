@@ -30,15 +30,15 @@ public class InventoryController {
 			@RequestBody AllocateInventoryRequest allocateInv) throws ApiException {
 
 		System.out.println(allocateInv);
-		JobQueueResponse response = inventoryService.createInventory(tenantId, allocateInv);
-		return ResponseEntity.ok(response);
+		JobQueueResponse result = inventoryService.createInventory(tenantId, allocateInv);
+		return ResponseEntity.ok(result);
 	}
 
 	@GetMapping("/{tenantId}/job/{jobId}")
 	public ResponseEntity<?> getJob(@PathVariable long jobId, @PathVariable int tenantId) throws ApiException {
 		int castedTenant = (int) tenantId;
-		JobQueueResponse response = inventoryService.getJob(jobId, castedTenant);
-		return ResponseEntity.ok(response);
+		JobQueueResponse result = inventoryService.getJob(jobId, castedTenant);
+		return ResponseEntity.ok(result);
 
 	}
 
@@ -46,22 +46,22 @@ public class InventoryController {
 	public ResponseEntity<?> deallocateInventory(@PathVariable int tenantId,
 			@RequestBody AllocateInventoryRequest allocateInv) throws ApiException {
 
-		BaseResponse response = inventoryService.deallocateInventory(tenantId, allocateInv);
-		return ResponseEntity.ok(response);
+		BaseResponse result = inventoryService.deallocateInventory(tenantId, allocateInv);
+		return ResponseEntity.ok(result);
 	}
 
 	@PostMapping("/fulfill/{tenantId}")
 	public ResponseEntity<?> fulfillInventory(@PathVariable int tenantId, @RequestBody AllocateInventoryRequest request)
 			throws ApiException {
-		BaseResponse response = inventoryService.fulfillInventory(tenantId, request);
-		return ResponseEntity.ok(response);
+		BaseResponse result = inventoryService.fulfillInventory(tenantId, request);
+		return ResponseEntity.ok(result);
 	}
 
 	@PostMapping("/create/{tenant}")
 	public ResponseEntity<?> createInventory(@PathVariable Integer tenant, @RequestBody AdjustRequest adjustRequest)
 			throws ApiException {
-		JobIDResponse response = inventoryService.adjust(tenant, adjustRequest);
-		return ResponseEntity.ok(response);
+		JobIDResponse result = inventoryService.adjust(tenant, adjustRequest);
+		return ResponseEntity.ok(result);
 
 	}
 

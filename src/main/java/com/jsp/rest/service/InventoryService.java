@@ -47,6 +47,7 @@ public class InventoryService {
 		return api.fulfillInventory(tenantId, request);
 	}
 	
+	//Main inventory Allocation
 	public JobIDResponse adjust(Integer xVolTenant, AdjustRequest adjustRequest) throws ApiException {
 		 ModifyInventoryApi api    = ModifyInventoryApi.builder().withConfig(config.getConfiguration()).build();
 	     return  api.adjust(xVolTenant, adjustRequest);

@@ -22,11 +22,6 @@ import com.kibocommerce.sdk.common.ApiException;
 @RequestMapping("/payment")
 public class PaymentController {
 
-	// sandbox
-	// main & system
-	// dev and sandbox difference
-	// site and catalog organization
-
 	@Autowired
 	private PaymentService paymentService;
 
@@ -46,14 +41,7 @@ public class PaymentController {
 		return ResponseEntity.ok(order);
 
 	}
-
-//	[
-//	    "CapturePayment",
-//	    "DeclinePayment",
-//	    "VoidPayment"
-//	]  Getting these 3 payment Actions But when I tried to do the CapturePayment it shows like need to be the 
-//		Check status no, and need to be have the shipment 
-
+	
 	@GetMapping("/action/{paymentId}/order/{orderId}")
 	public ResponseEntity<?> getAvailablePaymentActions(@PathVariable String orderId, @PathVariable String paymentId)
 			throws ApiException {
